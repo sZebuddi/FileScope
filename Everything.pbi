@@ -304,7 +304,9 @@ Module Everything
       CompilerError "Everything.pbi: unsupported processor"
   CompilerEndSelect
 
-  #SDKFolder = #PB_Compiler_FilePath + "..\dll\"
+  CompilerIf #PB_Compiler_Debugger      ; only for test runs: a finished program must not contain this path
+    #SDKFolder = #PB_Compiler_FilePath + "..\dll\"
+  CompilerEndIf
   #PathChars = 32768
 
   Global Library.i, LastErr.i, Total.i
@@ -407,9 +409,11 @@ Module Everything
       If DLL = ""
         ; Full paths only, so that no DLL is picked up from the current directory
         DLL = GetPathPart(ProgramFilename()) + #DLLName
-        If FileSize(DLL) < 0
-          DLL = #SDKFolder + #DLLName
-        EndIf
+        CompilerIf #PB_Compiler_Debugger
+          If FileSize(DLL) < 0
+            DLL = #SDKFolder + #DLLName
+          EndIf
+        CompilerEndIf
       EndIf
       If FileSize(DLL) >= 0
         Library = OpenLibrary(#PB_Any, DLL)

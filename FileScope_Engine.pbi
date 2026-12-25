@@ -120,10 +120,13 @@ Global FS_hAlg.i, FS_Create.FS_pCreate, FS_Data.FS_pData, FS_Finish.FS_pFinish, 
 
 Procedure FS_Init()
   Protected Lib = OpenLibrary(#PB_Any, "bcrypt.dll"), OpenAlg.FS_pOpenAlg
-  ; run from the IDE, the program is in a temporary folder: use the DLL next to the source
-  If FileSize(GetPathPart(ProgramFilename()) + "Everything64.dll") < 0
-    Everything::Open(#PB_Compiler_FilePath + "Everything64.dll")
-  EndIf
+  ; run from the IDE, the program is in a temporary folder: use the DLL next to the source.
+  ; Only with the debugger on: a finished program loads the DLL from its own folder and nowhere else
+  CompilerIf #PB_Compiler_Debugger
+    If FileSize(GetPathPart(ProgramFilename()) + "Everything64.dll") < 0
+      Everything::Open(#PB_Compiler_FilePath + "Everything64.dll")
+    EndIf
+  CompilerEndIf
   If Lib
     OpenAlg    = GetFunction(Lib, "BCryptOpenAlgorithmProvider")
     FS_Create  = GetFunction(Lib, "BCryptCreateHash")

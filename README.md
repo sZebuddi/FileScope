@@ -2,7 +2,7 @@
 
 Lists every file type on the PC, shows them in graphs, finds files with the same name in different folders and proves with a checksum which of them are real duplicates. Author: ZebnClaude
 
-Written in PureBasic. There is no ready-made .exe here: see [Build](#build).
+Written in PureBasic. A ready-made program is under [Releases](https://github.com/sZebuddi/FileScope/releases); to make it yourself see [Build](#build).
 
 ![FileScope](screenshot.png)
 
@@ -26,7 +26,7 @@ Needs 64-bit Windows, the WebView2 runtime and [Everything](https://www.voidtool
 
 ## Build
 
-Open `FileScope.pb`, 64-bit PureBasic 6.50 or later, with *Create threadsafe executable* on.
+Open `FileScope.pb`, 64-bit PureBasic 6.50 or later, with *Create threadsafe executable* on. To run it from the IDE keep the debugger on; without it the program looks for `Everything64.dll` only in its own folder.
 
 | File | What |
 |---|---|
