@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FileScope.xml - made with ZC Studio Designer v2.5 Beta (Zeb and Claude) on 25/12/2026 12:45. This generated file is yours. -->
+<dialogs>
+	<window id="#PB_Any" name="main" text="FileScope" width="1200" height="790" minwidth="1200" minheight="790" flags="#PB_Window_SystemMenu|#PB_Window_MinimizeGadget|#PB_Window_MaximizeGadget|#PB_Window_SizeGadget|#PB_Window_ScreenCentered|#PB_Window_Invisible">
+		<container name="web"/>
+	</window>
+</dialogs>

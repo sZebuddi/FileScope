@@ -1,0 +1,9 @@
+* text=auto
+*.pb text eol=crlf
+*.pbi text eol=crlf
+*.dll binary
+*.pdf binary
+*.png binary
+*.html text
+*.js text
+*.xml text
